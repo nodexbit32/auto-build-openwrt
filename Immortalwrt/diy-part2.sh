@@ -1,7 +1,7 @@
 #!/bin/bash
 #
 # Copyright (c) 2019-2021 P3TERX <https://p3terx.com>
-# Copyright by guhill1 2022-2026
+# Copyright (c) 2022-2027 guhill1
 #
 # This is free software, licensed under the MIT License.
 # See /LICENSE for more information.
