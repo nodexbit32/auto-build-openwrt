@@ -12,8 +12,8 @@
 name: Update Checker
 
 env:
-  REPO_URL: https://github.com/openwrt/openwrt
-  REPO_BRANCH: openwrt-25.12
+  REPO_URL: https://github.com/immortalwrt/immortalwrt
+  REPO_BRANCH: master
 
 on:
   # 允许手动触发工作流
