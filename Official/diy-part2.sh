@@ -1,5 +1,14 @@
 #!/bin/bash
 #
+# Copyright (c) 2019-2021 P3TERX <https://p3terx.com>
+# Copyright (c) 2022-2027 nodexbit32 <https://github.com/nodexbit32>
+#
+# This is free software, licensed under the MIT License.
+# See /LICENSE for more information.
+#
+# https://github.com/P3TERX/Actions-OpenWrt
+# https://github.com/nodexbit32/auto-build-openwrt/
+
 # Description: OpenWrt DIY script part 2 (After Update feeds)
 #
 

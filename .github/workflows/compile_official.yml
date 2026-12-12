@@ -1,12 +1,12 @@
 #
 # Copyright (c) 2019-2021 P3TERX <https://p3terx.com>
-# Modified by guhill1 2022-2026
+# Copyright (c) 2022-2027 nodexbit32 <https://github.com/nodexbit32>
 #
 # This is free software, licensed under the MIT License.
 # See /LICENSE for more information.
 #
 # https://github.com/P3TERX/Actions-OpenWrt
-# https://github.com/guhill1/auto-build-openwrt/
+# https://github.com/nodexbit32/auto-build-openwrt/
 # Description: compile openwrt firmware by GitHub action
 
 name: Compile Official
