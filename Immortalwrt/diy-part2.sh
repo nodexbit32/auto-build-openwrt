@@ -75,31 +75,23 @@ fi
 # =============================================================================
 # 5.4 修改 small sing-box Makefile，自动获取版本和 HASH
 # =============================================================================
-# 自动获取 reF1nd 最新稳定版 Tag
-# 只接受 X.Y.Z-reF1nd 格式
-# 自动排除 alpha、beta、rc 等测试版本
 
+# 自动获取 reF1nd 最新版本 Tag
 REF1ND_REPO="https://github.com/reF1nd/sing-box.git"
 
 REF1ND_VERSION=$(
     git ls-remote --tags --refs "$REF1ND_REPO" |
-    awk '
-    $2 ~ /^refs\/tags\/v?[0-9]+\.[0-9]+\.[0-9]+-reF1nd$/ {
-        tag=$2
-        sub("refs/tags/","",tag)
-        sub(/^v/,"",tag)
-        print tag
-    }' |
+    awk '{sub("refs/tags/","",$2); sub(/^v/,"",$2); if ($2 ~ /-reF1nd$/) print $2}' |
     sort -V |
     tail -n 1
 )
 
 if [ -z "$REF1ND_VERSION" ]; then
-    echo "ERROR: 无法获取 reF1nd 最新稳定版！"
+    echo "ERROR: 无法获取 reF1nd 最新版本！"
     exit 1
 fi
 
-echo "自动获取 reF1nd 最新稳定版：$REF1ND_VERSION"
+echo "自动获取 reF1nd 版本：$REF1ND_VERSION"
 
 SMALL_SB_MK="feeds/small/sing-box/Makefile"
 SOURCE_URL="https://codeload.github.com/reF1nd/sing-box/tar.gz/v${REF1ND_VERSION}"
@@ -109,10 +101,11 @@ if [ ! -f "$SMALL_SB_MK" ]; then
     exit 1
 fi
 
+# 自动下载源码并计算 SHA256
 TMP_ARCHIVE=$(mktemp)
 
 if ! wget -qO "$TMP_ARCHIVE" "$SOURCE_URL"; then
-    echo "ERROR: reF1nd 稳定版源码下载失败！"
+    echo "ERROR: reF1nd 源码下载失败！"
     rm -f "$TMP_ARCHIVE"
     exit 1
 fi
@@ -120,21 +113,23 @@ fi
 REF1ND_HASH=$(sha256sum "$TMP_ARCHIVE" | awk '{print $1}')
 rm -f "$TMP_ARCHIVE"
 
-echo "reF1nd Stable Version: $REF1ND_VERSION"
-echo "reF1nd SHA256:         $REF1ND_HASH"
+echo "reF1nd Version: $REF1ND_VERSION"
+echo "reF1nd SHA256:  $REF1ND_HASH"
 
+# 修改 small Makefile
 sed -i \
     -e "s|^PKG_UPSTREAM_VERSION:=.*|PKG_UPSTREAM_VERSION:=${REF1ND_VERSION}|" \
     -e 's|^PKG_SOURCE_URL:=.*|PKG_SOURCE_URL:=https://codeload.github.com/reF1nd/sing-box/tar.gz/v$(PKG_UPSTREAM_VERSION)?|' \
     -e "s|^PKG_HASH:=.*|PKG_HASH:=${REF1ND_HASH}|" \
     "$SMALL_SB_MK"
 
+# APK 版本号去掉 -reF1nd 后缀
 if ! grep -q 'patsubst %-reF1nd' "$SMALL_SB_MK"; then
     sed -i '/^PKG_RELEASE/i PKG_VERSION:=$(patsubst %-reF1nd,%,$(PKG_VERSION))' \
         "$SMALL_SB_MK"
 fi
 
-echo "--- reF1nd sing-box 稳定版 Makefile 修改完成 ---"
+echo "--- reF1nd sing-box Makefile 修改完成 ---"
 
 # =============================================================================
 # 6. 配置回填与依赖补全
